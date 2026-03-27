@@ -39,29 +39,9 @@ const checkPort = async (port, maxPort = 65535) => {
     // Routes
     app.use('/api/items', require('./routes/items'));
     app.use('/api/stats', require('./routes/stats'));
+    app.use('/api/tawsifApiTest', require('./routes/tawsifApiTest'));
 
     require('./config/dbHandler.js').connect();
-
-    /**
-     * @route    [HTTP_METHOD] /api/endpoint
-     * @desc     [Short summary of what this endpoint does, e.g., Reads or sets value in smart contract]
-     * @author   [Your Name]
-     * @access   [public/private/auth-required]
-     * @param    {Request}  req  - Express request object. [Describe relevant body/query/params fields]
-     * @param    {Response} res  - Express response object.
-     * @returns  {JSON}          [Describe the JSON structure returned]
-     * @throws   [Error conditions, e.g., 400 on invalid input, 500 on contract failure]
-     *
-     * @example
-     * // Example request
-     * curl -X POST http://localhost:3001/contract/value -H "Content-Type: application/json" -d '{"value": 42}'
-     *
-     * // Example response
-     * {
-     *   "message": "Value updated",
-     *   "txHash": "0x..."
-     * }
-     */
 
     // Serve static files in production
     if (process.env.NODE_ENV === 'production') {
